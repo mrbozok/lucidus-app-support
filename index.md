@@ -209,7 +209,7 @@ Go to **Settings → Accounts**, swipe left on the account, and tap **Delete**. 
 
 Have a question, found a bug, or want to suggest a feature?
 
-Email: **support@budgetbelt.app**
+Email: **bozok@sabanciuniv.edu**
 
 Please include:
 - Your iOS version

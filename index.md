@@ -209,7 +209,8 @@ Go to **Settings → Accounts**, swipe left on the account, and tap **Delete**. 
 
 Have a question, found a bug, or want to suggest a feature?
 
-Email: **bozok@sabanciuniv.edu**
+Email: **&#98;&#111;&#122;&#111;&#107;&#64;&#115;&#97;&#98;&#97;&#110;&#99;&#105;&#117;&#110;&#105;&#118;&#46;&#101;&#100;&#117;
+**
 
 Please include:
 - Your iOS version

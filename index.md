@@ -1,222 +1,148 @@
 ---
 layout: default
-title: BudgetBelt Support
-description: Help and support for BudgetBelt - the privacy-first personal finance app for iPhone.
+title: Lucidus Support
+description: Help for Lucidus, the iPhone and iPad app that reads your bank statements on your device and explains German bank terms in plain English.
 ---
 
-# BudgetBelt Support
+# Lucidus Support
 
-**BudgetBelt** is a privacy-first personal finance app for iPhone. It imports your bank statements (CSV or PDF), categorises your transactions, surfaces recurring bills, and helps you track budgets — all 100% on-device.
+**Lucidus** reads your bank statements on your iPhone or iPad, sorts your spending into categories, finds your regular bills and tracks a monthly budget. It explains German bank terms in plain English and checks every N26 PDF statement against the bank's own totals.
 
-If you have a question that is not covered here, please [get in touch](#contact).
+Your data stays on your device unless you choose to use the optional AI Advisor. See the [Privacy Policy](privacy/).
 
----
-
-## Getting Started
-
-### How do I add my bank transactions?
-
-1. Export a statement from your bank's website or app as a **CSV file** (or PDF if you use N26).
-2. Open BudgetBelt and go to **Settings → Import**.
-3. Tap **Import File** and select your file(s) from Files app.
-4. Choose your bank from the preset list (or map columns manually).
-5. Review the parsed transactions, then tap **Save**.
-
-Supported banks with automatic presets: **Sparkasse, DKB, N26, ING-DiBa, Commerzbank, Barclays UK, Monzo, HSBC UK**.
-
-Any other bank that exports a CSV will also work — you just map the columns manually once and BudgetBelt remembers the mapping for next time.
+If your question isn't answered here, please [get in touch](#contact).
 
 ---
 
-### What file formats are supported?
+## Getting started
 
-| Format | Supported |
-|--------|-----------|
-| CSV (comma or semicolon delimited) | Yes |
-| N26 PDF bank statements | Yes |
-| Other PDF statements | Not yet |
-| OFX / QFX / MT940 | Not yet |
+### How do I add my transactions?
 
-CSV files from German banks are fully supported, including UTF-8, ISO-8859-1 (Latin-1), and CP1252 encodings.
+1. Go to **Settings → Import Bank Statement**.
+2. Tap the import area and choose one or more files: an **N26 PDF statement**, or a **CSV file** exported from any bank.
+3. For a CSV file, choose your bank or tap **Map columns manually** and pick the Date, Amount and Description columns. Lucidus remembers the mapping for next time.
+4. Check the preview, then tap **Import**.
 
----
+You can also add a transaction by hand with the **+** button on the Dashboard.
+
+### Can I try the app without my own statement?
+
+Yes. On the import screen, tap **Try a sample statement** to import a made-up N26 PDF into its own account, which you can delete afterwards. With no data at all, the Dashboard also offers **Try with sample data**.
 
 ### How many files can I import at once?
 
-You can import up to **12 files in one batch**, each up to **10 MB**. Files are processed one at a time and you confirm each before saving.
+Up to **12 files** at a time, each up to **10 MB**. They are processed one after another, and you confirm each one.
 
----
+### What does "Totals match your statement" mean?
+
+When you import an N26 PDF, Lucidus adds up the money in and money out it has read and compares them with the totals printed on the statement. If they match to the cent, nothing was missed or misread. If they don't, it shows the difference so you can compare the list with your PDF.
 
 ### Will importing the same file twice create duplicates?
 
-No. BudgetBelt computes a stable hash for each transaction (based on date, amount, account, and merchant). Re-importing a file that has already been imported will show a **duplicate count** in the preview screen and skip those transactions automatically.
+No. Transactions that are already in the app are recognised and skipped, and the preview shows how many duplicates it found.
 
 ---
 
-## Categorisation
+## German bank terms explained
 
-### How does automatic categorisation work?
+### What is "What is this?"
 
-BudgetBelt runs each transaction through three steps in order:
-
-1. **Your custom rules** — rules you create in Settings → Rules, matched by merchant name, description keyword, or regex pattern.
-2. **Built-in merchant dictionary** — covers 50+ common merchants in Germany and the UK.
-3. **Bank-supplied category** — used as a fallback for N26 PDF imports that include a category.
-
-If none of these match, the transaction is left as **Uncategorised** so you can assign it manually.
+Tap a transaction to open it. For many German terms, such as *Rundfunkbeitrag*, *Lastschrift* or *Rücklastschrift*, a **What is this?** section explains in plain English what the payment is and what you can do about it, with a link to the official source. The explanations are built into the app and work offline.
 
 ---
+
+## Categories and rules
+
+### How are transactions sorted into categories?
+
+Lucidus checks, in this order: your own rules, its built-in rules, a list of common merchants, and the category printed on N26 statements. Anything that doesn't match is left as **Uncategorised**.
 
 ### How do I change a transaction's category?
 
-Tap any transaction in the **Dashboard** to open the Edit Transaction sheet. Tap the category field and use the tree picker to choose a new category. The change is saved immediately.
+Tap the transaction, choose a new category and tap **Save**. To do the same for future transactions from that merchant, turn on **Create or update custom rule** before saving.
+
+### Can I write my own rules or categories?
+
+Yes, in **Settings → Automation**: **Categorisation Rules** to match text in the description, and **Categories** to add your own groups and categories.
 
 ---
 
-### How do I create a rule to auto-categorise future transactions?
+## Dashboard, Budget and Analysis
 
-Go to **Settings → Rules → +**. Set:
-- **Match field** — Merchant name or description
-- **Match type** — Contains, Equals, or Regex
-- **Match value** — The text to look for
-- **Category** — The category to assign
+### Dashboard
 
-Higher-priority rules run first. Drag rules to reorder them.
+Your income and spending for the year, money in and out by month, spending by category, and all transactions. Tap a month in the chart or a category to filter the list.
 
----
+### Budget
 
-### Can I create my own categories?
+Set a monthly spending goal and see whether you're on track. Each category shows this month's spending on a bar, compared with your target, or with your average over the previous 12 months if you haven't set one. Teal is under 80%, amber from 80%, and red from 110%. Your top merchants for the month are listed at the bottom.
 
-Yes. Go to **Settings → Categories** to add custom categories and assign them a colour. Custom categories appear in the tree picker alongside the built-in hierarchy.
+### Analysis
 
----
+Your balance over time (taken from the balances printed on your statements), your regular **Subscriptions & Bills** with a monthly total, and the optional **AI Advisor**.
 
-## Dashboard
+### A regular bill is missing, or something isn't a bill
 
-### What does the Dashboard show?
-
-- **Monthly spend vs income** bar chart for the selected year
-- **Category breakdown** — a collapsible tree of spending by category
-- **Transaction list** — filtered by the categories and month you select
-- Tap a bar in the chart to filter the rest of the Dashboard to that month
-- Multi-select categories to see combined spending across several groups
+Regular payments are found automatically. To add or remove one, open the transaction and turn **Recurring Transaction** on or off, or use **Settings → Automation → Recurring Overrides**.
 
 ---
 
-### How do I filter by category or month?
+## AI Advisor (optional)
 
-- **Month**: tap a bar in the monthly chart.
-- **Category**: tap one or more rows in the Category Breakdown section. Tap again to deselect.
+### What does it do?
 
----
+It sends a summary of your spending to **OpenAI** or **Anthropic** and shows their analysis and suggestions, which you can track as actions.
 
-## Analysis
+### What do I need?
 
-### What does the Analysis view show?
+Your own API key from OpenAI or Anthropic, added in **Settings → AI Advisor**. The key is stored in the iOS Keychain on your device, and the provider charges your key for each analysis (usually under €1).
 
-- **Balance over time** — a smoothed chart of your running account balance. Set a starting balance in **Settings → Initial Balance** to anchor it correctly.
-- **Recurring items** — automatically detected subscriptions, bills, and regular payments, with a calculated monthly burden (even for quarterly or annual charges).
-- **Top merchants** — ranked by total spend.
+### What gets sent?
 
----
-
-### How does recurring detection work?
-
-BudgetBelt scans the last 24 months of transactions and groups payments to the same merchant that occur at a regular interval (monthly, quarterly, or annual). It calculates a **monthly burden** so annual subscriptions are shown as their per-month cost. You can manually add or exclude any item using the controls in the Analysis view.
+Before the first analysis, a screen lists exactly what is sent and what isn't, and nothing is sent until you agree. Account names, IBANs and notes are never sent. Details are in the [Privacy Policy](privacy/). You can withdraw consent or remove your key at any time in **Settings → AI Advisor**.
 
 ---
 
-### The recurring list looks wrong. How do I fix it?
-
-Tap **Refresh** in the Analysis view to re-run detection. If a specific item should not be listed as recurring, tap it and choose **Exclude**. You can also manually add a recurring item that was not detected.
-
----
-
-## Budget
-
-### How do I set a monthly spending goal?
-
-Tap the **This Month** card at the top of the Budget view and enter a total amount. BudgetBelt will show your progress against this goal throughout the month.
-
----
-
-### What are the category budget cards?
-
-Each card shows a category's spending this month compared to its **24-month rolling average**. Cards with very low spend (under approximately 20 in your currency) are hidden by default to keep the view focused.
-
-Tap **Add Category** to track a new category.
-
----
-
-## Privacy
-
-### Does BudgetBelt send any data to a server?
-
-**No.** BudgetBelt makes zero outbound network requests. There are no accounts, no sync, no analytics, and no third-party SDKs. All data is stored in the app sandbox on your device using SwiftData.
-
----
+## Your data
 
 ### Where is my data stored?
 
-Your data is stored in the **iOS app sandbox** on your device. It is included in iCloud backups if you have iCloud Backup enabled for this app, which means it is backed up encrypted to your own iCloud account — not to any BudgetBelt server.
+On your device, inside the app. There's no account and no Lucidus server. If you use iCloud Backup, your device backup includes the app's data, encrypted in your own iCloud account.
 
----
+### Can I export or back up my data?
 
-### What happens to my data if I delete the app?
+Yes, in **Settings**: **Exports** gives you your transactions or a monthly summary as a CSV file, and **Backup & Restore** saves everything to a file you can restore later or on another device. AI Advisor keys are not included in backups.
 
-All data is permanently deleted with the app. There is no server-side copy.
+### How do I delete my data?
 
----
-
-### Can I export my data?
-
-Yes. Go to **Settings → Export** to download all your transactions as a CSV file, which you can open in Numbers, Excel, or any spreadsheet app.
+To delete one account and its transactions, go to **Settings → Accounts**. To delete everything, including saved AI Advisor keys, use **Settings → Danger Zone → Clear all data**.
 
 ---
 
 ## Troubleshooting
 
-### My CSV file is not being recognised
+### My CSV file isn't read correctly
 
-- Make sure the file extension is `.csv`.
-- Try exporting from your bank again — some banks export HTML disguised as CSV.
-- If your bank is not in the preset list, choose **Custom** in the bank picker and map the columns manually (Date, Amount, Merchant / Description are the minimum required).
-- German CSV files that look garbled may need a different encoding — BudgetBelt tries UTF-8, ISO-8859-1, and CP1252 automatically, but if columns are completely empty, the file may be in an unsupported format.
+- Make sure it's a `.csv` file exported from your bank.
+- Choose **Map columns manually** and pick the Date, Amount and Description columns.
+- Lucidus handles the usual German formats (commas or semicolons, and the common text encodings). If the columns come out empty, try exporting the file from your bank again.
 
----
+### My PDF isn't accepted
 
-### The balance chart does not start at the right value
+Only **N26** PDF statements can be read at the moment. For other banks, export a CSV file instead.
 
-Set a starting balance anchor in **Settings → Initial Balance**. Enter your account balance at the start of your earliest imported month and BudgetBelt will calculate the balance forward from that point.
+### The Dashboard is empty after an import
 
----
-
-### I imported transactions but the Dashboard is empty
-
-- Check the **year picker** at the top of the Dashboard — it may be set to a year with no data.
-- Make sure you tapped **Save** on the import preview screen (not just closed it).
-- Pull down to refresh the Dashboard.
-
----
-
-### How do I delete an account or all its transactions?
-
-Go to **Settings → Accounts**, swipe left on the account, and tap **Delete**. This removes the account and all associated transactions permanently.
+Check the year at the top of the Dashboard, and make sure you tapped **Import** on the preview screen.
 
 ---
 
 ## Contact
 
-Have a question, found a bug, or want to suggest a feature?
+Have a question, found a bug, or want to suggest something? Email **&#98;&#111;&#122;&#111;&#107;&#64;&#115;&#97;&#98;&#97;&#110;&#99;&#105;&#117;&#110;&#105;&#118;&#46;&#101;&#100;&#117;**
 
-Email: **&#98;&#111;&#122;&#111;&#107;&#64;&#115;&#97;&#98;&#97;&#110;&#99;&#105;&#117;&#110;&#105;&#118;&#46;&#101;&#100;&#117;
-**
-
-Please include:
-- Your iOS version
-- A description of the issue
-- If it is an import problem, the name of your bank and the file format you used (you do not need to attach the statement itself)
+Please include your iOS version and what happened. For an import problem, tell us the bank and the file type. Please don't send your statement.
 
 ---
 
-*BudgetBelt requires iOS 17 or later. Made with privacy in mind.*
+*Lucidus requires iOS 18 or later.*
